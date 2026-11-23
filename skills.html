@@ -1,12 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Veisha Baqir - Skills</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="styles.css">
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -16,147 +21,788 @@
       background-color: #0F172A;
     }
 
-    /* Fade & Slide Animations */
+    /* Animations */
+
     @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.95); }
-      to   { opacity: 1; transform: scale(1); }
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
-    .animate-fadeInScale { animation: fadeInScale 0.7s ease-out forwards; }
+
+    .animate-fadeInScale {
+      animation: fadeInScale 0.7s ease-out forwards;
+    }
 
     @keyframes slideInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    .animate-slideInUp { animation: slideInUp 0.8s ease-out forwards; }
 
-    /* Main Content Box */
+    .animate-slideInUp {
+      animation: slideInUp 0.8s ease-out forwards;
+    }
+
+    /* Main Content */
+
     .main-content-box {
-      background: linear-gradient(to-br, #1F2937, #0F172A);
+      background: linear-gradient(to bottom right, #1F2937, #0F172A);
       border: 1px solid rgba(55,65,81,0.5);
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1),
-                  0 10px 10px -5px rgba(0,0,0,0.04);
+      box-shadow:
+        0 20px 25px -5px rgba(0,0,0,0.1),
+        0 10px 10px -5px rgba(0,0,0,0.04);
       padding: 2.5rem;
       border-radius: 1rem;
       transition: all 0.3s ease;
     }
+
     .main-content-box:hover {
       transform: translateY(-5px);
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1),
-                  0 10px 10px -5px rgba(0,0,0,0.04);
     }
 
     /* Skill Cards */
+
     .skill-card {
-      background: linear-gradient(to-br, #1F2937, #0F172A);
+      background: linear-gradient(to bottom right, #1F2937, #0F172A);
       border: 1px solid rgba(55,65,81,0.5);
       border-radius: 1rem;
       padding: 1.75rem;
       box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
-    .skill-card:hover { transform: translateY(-6px); }
 
-    /* Titles & Items */
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: #14B8A6;
+    }
+
+    /* Titles */
+
     .skill-category-title {
       color: #14B8A6;
-      font-size: 1.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
       border-bottom: 2px solid #14B8A6;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
     }
+
+    /* Skill Items */
+
     .skill-item {
       display: flex;
       align-items: center;
       gap: 1rem;
-      padding: 0.5rem 0;
+      padding: 0.7rem 0;
       color: #e5e7eb;
-      font-size: 1.1rem;
+      font-size: 1rem;
+      transition: 0.3s ease;
     }
+
+    .skill-item:hover {
+      color: #2DD4BF;
+      transform: translateX(5px);
+    }
+
     .skill-item img,
     .skill-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .skill-description {
+      color: #9CA3AF;
+      font-size: 0.85rem;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .section-intro {
+      color: #D1D5DB;
+      line-height: 1.8;
+    }
+
+    /* Responsive Design */
+
+    @media (max-width: 640px) {
+      .main-content-box {
+        padding: 1.25rem;
+      }
+
+      .skill-category-title {
+        font-size: 1.2rem;
+      }
+
+      nav .container {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav .space-x-4 {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+      }
+
+      nav .space-x-4 a {
+        padding: 6px;
+        font-size: 0.85rem;
+      }
+
+      h1 {
+        font-size: 2.3rem !important;
+      }
     }
   </style>
 </head>
+
 <body class="bg-gradient-to-br from-gray-900 to-black text-white antialiased min-h-screen flex flex-col">
 
   <!-- NAVBAR -->
+
   <nav class="bg-gray-800 shadow-md p-4 sticky top-0 z-50">
     <div class="container mx-auto flex justify-between items-center">
-      <a href="index.html" class="text-2xl font-extrabold text-teal-400 rounded-md p-2 hover:bg-gray-700 transition duration-300">Veisha Baqir</a>
+
+      <a href="index.html"
+         class="text-2xl font-extrabold text-teal-400 rounded-md p-2 hover:bg-gray-700 transition duration-300">
+        Veisha Baqir
+      </a>
+
       <div class="space-x-4">
-        <a href="index.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">Home</a>
-        <a href="about.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">About</a>
-        <a href="skills.html" class="text-teal-300 font-bold px-3 py-2 rounded-md bg-gray-700 transition duration-300">Skills</a>
-        <a href="projects.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">Projects</a>
-        <a href="contact.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">Contact</a>
+
+        <a href="index.html"
+           class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+          Home
+        </a>
+
+        <a href="about.html"
+           class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+          About
+        </a>
+
+        <a href="skills.html"
+           class="text-teal-300 font-bold px-3 py-2 rounded-md bg-gray-700">
+          Skills
+        </a>
+
+        <a href="projects.html"
+           class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+          Projects
+        </a>
+
+        <a href="contact.html"
+           class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+          Contact
+        </a>
+
       </div>
     </div>
   </nav>
 
+
   <!-- MAIN SKILLS SECTION -->
+
   <main class="flex-grow flex items-center justify-center py-16 px-4">
-    <div class="container mx-auto max-w-5xl main-content-box animate-fadeInScale">
-      <h1 class="text-5xl font-extrabold text-white mb-10 text-center border-b-4 pb-4 border-teal-400 animate-slideInUp" style="animation-delay: 0.2s;">My Skills</h1>
+
+    <div class="container mx-auto max-w-6xl main-content-box animate-fadeInScale">
+
+      <h1 class="text-5xl font-extrabold text-white mb-5 text-center border-b-4 pb-4 border-teal-400 animate-slideInUp">
+        My Skills
+      </h1>
+
+      <p class="section-intro text-center mb-10 max-w-3xl mx-auto">
+        My skills combine mathematics, programming, data analysis,
+        artificial intelligence, and modern web technologies.
+        I enjoy developing websites, creating AI-powered applications,
+        analyzing data, and building automated workflows.
+      </p>
+
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Programming & Web Development -->
-        <div class="skill-card animate-slideInUp" style="animation-delay: 0.4s;">
-          <h2 class="skill-category-title">Programming &amp; Web Development</h2>
+
+
+        <!-- 1. PROGRAMMING & WEB DEVELOPMENT -->
+
+        <div class="skill-card animate-slideInUp">
+
+          <h2 class="skill-category-title">
+            Programming & Web Development
+          </h2>
+
           <ul>
+
             <li class="skill-item">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Logo"> Python
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                   alt="Python Logo">
+
+              <div>
+                <strong>Python</strong>
+                <p class="skill-description">
+                  Programming and problem solving
+                </p>
+              </div>
+
             </li>
+
             <li class="skill-item">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 Logo"> HTML
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                   alt="HTML Logo">
+
+              <div>
+                <strong>HTML5</strong>
+                <p class="skill-description">
+                  Website structure and content
+                </p>
+              </div>
+
             </li>
+
             <li class="skill-item">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 Logo"> CSS
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                   alt="CSS Logo">
+
+              <div>
+                <strong>CSS3</strong>
+                <p class="skill-description">
+                  Website styling and layouts
+                </p>
+              </div>
+
             </li>
+
+            <li class="skill-item">
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                   alt="JavaScript Logo">
+
+              <div>
+                <strong>JavaScript</strong>
+                <p class="skill-description">
+                  Interactive website functionality
+                </p>
+              </div>
+
+            </li>
+
+            <li class="skill-item">
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+                   alt="Bootstrap Logo">
+
+              <div>
+                <strong>Responsive Web Development</strong>
+                <p class="skill-description">
+                  Creating mobile-friendly websites
+                </p>
+              </div>
+
+            </li>
+
           </ul>
         </div>
 
-        <!-- Data & Office Tools -->
-        <div class="skill-card animate-slideInUp" style="animation-delay: 0.6s;">
-          <h2 class="skill-category-title">Data &amp; Office Tools</h2>
+
+
+        <!-- 2. DATA ANALYSIS & VISUALIZATION -->
+
+        <div class="skill-card animate-slideInUp">
+
+          <h2 class="skill-category-title">
+            Data Analysis & Visualization
+          </h2>
+
           <ul>
+
+            <!-- MICROSOFT EXCEL LOGO -->
+
             <li class="skill-item">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Microsoft_Office_Excel_%282019%E2%80%93present%29.svg" alt="Excel Logo">
-              Microsoft Excel (including Dashboard Design)
-            </li>
-            <li class="skill-item">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Microsoft_Office_PowerPoint_%282019%E2%80%93present%29.svg" alt="PowerPoint Logo">
-              PowerPoint
-            </li>
-            <li class="skill-item">
-              <svg class="skill-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="2" width="20" height="20" rx="4" ry="4" fill="#00A19C"/>
-                <path d="M12 5C7.02944 5 3 9.02944 3 14H21C21 9.02944 16.9706 5 12 5Z" fill="#00C0BA"/>
-                <path d="M12 5V22" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                <path d="M5 12H19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="12" cy="14" r="3" fill="#FFFFFF"/>
-                <path d="M16 11L18 9M16 11L14 9M16 11V13" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M8 17L10 19M8 17L6 19M8 17V15" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <svg class="skill-icon"
+                   viewBox="0 0 48 48"
+                   xmlns="http://www.w3.org/2000/svg"
+                   aria-label="Microsoft Excel icon">
+
+                <rect x="5" y="3" width="38" height="42"
+                      rx="5" fill="#185C37"/>
+
+                <path d="M18 3H38C40.8 3 43 5.2 43 8V40C43 42.8 40.8 45 38 45H18Z"
+                      fill="#21A366"/>
+
+                <path d="M5 12H21V36H5Z"
+                      fill="#107C41"/>
+
+                <path d="M10 17L13 23L16 17H20L15 26L20 34H16L13 28L10 34H6L11 26L6 17Z"
+                      fill="white"/>
+
               </svg>
-              Power BI
+
+              <div>
+                <strong>Microsoft Excel</strong>
+                <p class="skill-description">
+                  Advanced Excel and data handling
+                </p>
+              </div>
+
             </li>
+
+
+            <!-- EXCEL DASHBOARD LOGO -->
+
+            <li class="skill-item">
+
+              <svg class="skill-icon"
+                   viewBox="0 0 48 48"
+                   xmlns="http://www.w3.org/2000/svg"
+                   aria-label="Excel Dashboard icon">
+
+                <rect x="3" y="3" width="42" height="42"
+                      rx="7" fill="#217346"/>
+
+                <rect x="10" y="10" width="28" height="28"
+                      rx="3" fill="#FFFFFF"/>
+
+                <rect x="14" y="25" width="5" height="9"
+                      rx="1" fill="#21A366"/>
+
+                <rect x="22" y="19" width="5" height="15"
+                      rx="1" fill="#107C41"/>
+
+                <rect x="30" y="14" width="5" height="20"
+                      rx="1" fill="#33C481"/>
+
+                <path d="M13 37H36"
+                      stroke="#185C37"
+                      stroke-width="1.5"
+                      stroke-linecap="round"/>
+
+              </svg>
+
+              <div>
+                <strong>Excel Dashboard Design</strong>
+                <p class="skill-description">
+                  Interactive dashboards, reports and data visualization
+                </p>
+              </div>
+
+            </li>
+
+
+            <!-- POWER QUERY -->
+
+            <li class="skill-item">
+
+              <svg class="skill-icon"
+                   viewBox="0 0 48 48"
+                   xmlns="http://www.w3.org/2000/svg"
+                   aria-label="Power Query icon">
+
+                <rect x="4" y="4" width="40" height="40"
+                      rx="8" fill="#174A35"/>
+
+                <path d="M12 13H36V19H12Z"
+                      fill="#33C481"/>
+
+                <path d="M12 22H30V28H12Z"
+                      fill="#21A366"/>
+
+                <path d="M12 31H25V37H12Z"
+                      fill="#107C41"/>
+
+                <path d="M32 24L39 30L32 36"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+              </svg>
+
+              <div>
+                <strong>Power Query</strong>
+                <p class="skill-description">
+                  Data cleaning and transformation
+                </p>
+              </div>
+
+            </li>
+
+
+            <!-- POWER PIVOT -->
+
+            <li class="skill-item">
+
+              <svg class="skill-icon"
+                   viewBox="0 0 48 48"
+                   xmlns="http://www.w3.org/2000/svg"
+                   aria-label="Power Pivot icon">
+
+                <rect x="4" y="4" width="40" height="40"
+                      rx="8" fill="#174A35"/>
+
+                <circle cx="24" cy="24" r="13"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        stroke-width="3"/>
+
+                <path d="M24 11V24H37"
+                      stroke="#33C481"
+                      stroke-width="4"
+                      stroke-linecap="round"/>
+
+                <path d="M24 24L15 33"
+                      stroke="#FFFFFF"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
+
+              </svg>
+
+              <div>
+                <strong>Power Pivot</strong>
+                <p class="skill-description">
+                  Data modeling and analysis
+                </p>
+              </div>
+
+            </li>
+
           </ul>
         </div>
+
+
+
+        <!-- 3. AI & MACHINE LEARNING -->
+
+        <div class="skill-card animate-slideInUp">
+
+          <h2 class="skill-category-title">
+            AI & Machine Learning
+          </h2>
+
+          <ul>
+
+            <li class="skill-item">
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
+                   alt="Machine Learning Logo">
+
+              <div>
+                <strong>Machine Learning</strong>
+                <p class="skill-description">
+                  Understanding algorithms and predictive models
+                </p>
+              </div>
+
+            </li>
+
+
+            <li class="skill-item">
+
+              <img src="https://cdn.simpleicons.org/googlegemini/8E75B2"
+                   alt="Generative AI Logo">
+
+              <div>
+                <strong>Generative AI</strong>
+                <p class="skill-description">
+                  Working with AI-powered applications
+                </p>
+              </div>
+
+            </li>
+
+
+            <li class="skill-item">
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                   alt="RAG Application Icon">
+
+              <div>
+                <strong>RAG Application Development</strong>
+                <p class="skill-description">
+                  Building Retrieval-Augmented Generation applications
+                </p>
+              </div>
+
+            </li>
+
+
+            <!-- PROMPT ENGINEERING CUSTOM LOGO -->
+
+            <li class="skill-item">
+
+              <svg class="skill-icon"
+                   viewBox="0 0 48 48"
+                   xmlns="http://www.w3.org/2000/svg"
+                   aria-label="Prompt Engineering AI icon">
+
+                <rect x="3" y="3" width="42" height="42"
+                      rx="10" fill="#343541"/>
+
+                <path d="M12 14H36V30H25L18 36V30H12Z"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="2.2"
+                      stroke-linejoin="round"/>
+
+                <path d="M24 16L26 21L31 23L26 25L24 30L22 25L17 23L22 21Z"
+                      fill="#2DD4BF"/>
+
+                <path d="M34 9L35 12L38 13L35 14L34 17L33 14L30 13L33 12Z"
+                      fill="#FFFFFF"/>
+
+              </svg>
+
+              <div>
+                <strong>Prompt Engineering</strong>
+                <p class="skill-description">
+                  Designing effective prompts and instructions for AI tools
+                </p>
+              </div>
+
+            </li>
+
+          </ul>
+        </div>
+
+
+
+        <!-- 4. AUTOMATION & DEVELOPMENT TOOLS -->
+
+        <div class="skill-card animate-slideInUp">
+
+          <h2 class="skill-category-title">
+            Automation & Development Tools
+          </h2>
+
+          <ul>
+
+            <li class="skill-item">
+
+              <img src="https://cdn.simpleicons.org/n8n/EA4B71"
+                   alt="n8n Logo">
+
+              <div>
+                <strong>n8n Workflow Automation</strong>
+                <p class="skill-description">
+                  Building automated workflows and processes
+                </p>
+              </div>
+
+            </li>
+
+
+            <li class="skill-item">
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+                   alt="Git Logo">
+
+              <div>
+                <strong>Git</strong>
+                <p class="skill-description">
+                  Version control and project management
+                </p>
+              </div>
+
+            </li>
+
+
+            <li class="skill-item">
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                   alt="GitHub Logo">
+
+              <div>
+                <strong>GitHub</strong>
+                <p class="skill-description">
+                  Code hosting and project deployment
+                </p>
+              </div>
+
+            </li>
+
+
+            <li class="skill-item">
+
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                   alt="VS Code Logo">
+
+              <div>
+                <strong>Visual Studio Code</strong>
+                <p class="skill-description">
+                  Development environment
+                </p>
+              </div>
+
+            </li>
+
+
+            <li class="skill-item">
+
+              <img src="https://cdn.simpleicons.org/postman/FF6C37"
+                   alt="API Integration Logo">
+
+              <div>
+                <strong>API Integration</strong>
+                <p class="skill-description">
+                  Connecting applications with APIs
+                </p>
+              </div>
+
+            </li>
+
+          </ul>
+        </div>
+
       </div>
+
+
+
+      <!-- WHAT I CAN BUILD SECTION -->
+
+      <div class="mt-12 skill-card animate-slideInUp">
+
+        <h2 class="skill-category-title text-center">
+          What I Can Build
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+
+
+          <div class="p-4">
+
+            <div class="text-4xl mb-3">🌐</div>
+
+            <h3 class="text-teal-300 font-bold text-lg">
+              Websites
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-2">
+              Responsive and interactive websites
+            </p>
+
+          </div>
+
+
+          <div class="p-4">
+
+            <div class="text-4xl mb-3">🤖</div>
+
+            <h3 class="text-teal-300 font-bold text-lg">
+              RAG Applications
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-2">
+              AI applications that retrieve and use relevant information
+            </p>
+
+          </div>
+
+
+          <div class="p-4">
+
+            <div class="text-4xl mb-3">⚙️</div>
+
+            <h3 class="text-teal-300 font-bold text-lg">
+              Automated Workflows
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-2">
+              Workflow automation using n8n
+            </p>
+
+          </div>
+
+
+          <div class="p-4">
+
+            <div class="text-4xl mb-3">📊</div>
+
+            <h3 class="text-teal-300 font-bold text-lg">
+              Data Dashboards
+            </h3>
+
+            <p class="text-gray-400 text-sm mt-2">
+              Data analysis and interactive dashboards
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+
+
+      <!-- CLOSING SECTION -->
+
+      <div class="text-center mt-12">
+
+        <h2 class="text-2xl font-bold text-teal-400 mb-3">
+          Always Learning, Always Building!
+        </h2>
+
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          I continuously explore new technologies and improve my skills
+          to turn mathematical concepts and innovative ideas into
+          practical digital solutions.
+        </p>
+
+      </div>
+
     </div>
+
   </main>
 
+
+
   <!-- FOOTER -->
+
   <footer class="bg-gray-800 text-white p-6 text-center text-sm">
+
     <div class="container mx-auto">
-      &copy; 2025 Veisha Baqir. All rights reserved.
+
+      &copy; 2026 Veisha Baqir. All rights reserved.
+
       <div class="mt-2 space-x-4">
-        <a href="#" class="hover:text-teal-300 transition duration-300">GitHub</a>
-        <a href="#" class="hover:text-teal-300 transition duration-300">LinkedIn</a>
-        <a href="#" class="hover:text-teal-300 transition duration-300">Twitter</a>
+
+        <a href="https://github.com/veishabaqir"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="hover:text-teal-300 transition duration-300">
+          GitHub
+        </a>
+
+        <a href="https://linkedin.com/in/veisha-bakir-aa794130a"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="hover:text-teal-300 transition duration-300">
+          LinkedIn
+        </a>
+
+        <a href="https://medium.com/@veishabakir"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="hover:text-teal-300 transition duration-300">
+          Medium
+        </a>
+
       </div>
     </div>
+
   </footer>
 
 </body>

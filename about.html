@@ -1,114 +1,1205 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Veisha Baqir - About Me</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     <style>
+
+        * {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            /* Subtle background pattern for visual texture */
+
             background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230F172A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 46v-4h-2v4H0v2h2v4h4v-4h2v-2zm0-20v-4h-2v4H0v2h2v4h4v-4h2v-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
             background-repeat: repeat;
             background-size: 60px 60px;
-            background-color: #0F172A; /* Fallback for gradient */
+            background-color: #0F172A;
+
+            overflow-x: hidden;
         }
-        /* Custom animation for content fade-in */
+
+
+        /* ANIMATIONS */
+
         @keyframes fadeInScale {
             from {
                 opacity: 0;
                 transform: scale(0.95);
             }
+
             to {
                 opacity: 1;
                 transform: scale(1);
             }
         }
+
         .animate-fadeInScale {
-            animation: fadeInScale 0.7s ease-out forwards;
+            animation: fadeInScale 0.8s ease-out forwards;
         }
 
-        /* Animation for text elements */
+
         @keyframes slideInUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(25px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
         .animate-slideInUp {
             animation: slideInUp 0.8s ease-out forwards;
         }
 
-        /* Hover effect for main content box */
-        .main-content-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
         }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(20,184,166,0.08);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(20,184,166,0.2);
+            }
+        }
+
+        .glow-effect {
+            animation: glow 3s ease-in-out infinite;
+        }
+
+
+        /* TEXT */
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #2DD4BF,
+                #14B8A6,
+                #5EEAD4
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+
+        /* MAIN BOX */
+
+        .main-content-box {
+            background: linear-gradient(
+                135deg,
+                rgba(31,41,55,0.97),
+                rgba(15,23,42,0.98)
+            );
+
+            border: 1px solid rgba(55,65,81,0.6);
+
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+
+            border-radius: 20px;
+
+            transition: all 0.3s ease;
+        }
+
+        .main-content-box:hover {
+            transform: translateY(-4px);
+        }
+
+
+        /* SECTION HEADINGS */
+
+        .section-title {
+            color: white;
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #9CA3AF;
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+
+        /* INFO CARDS */
+
+        .info-card {
+            background: linear-gradient(
+                145deg,
+                #1F2937,
+                #111827
+            );
+
+            border: 1px solid rgba(55,65,81,0.65);
+
+            border-radius: 16px;
+
+            padding: 27px;
+
+            height: 100%;
+
+            transition: all 0.35s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-7px);
+            border-color: #14B8A6;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+
+
+        /* ICONS */
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(20,184,166,0.12);
+
+            border: 1px solid rgba(20,184,166,0.25);
+
+            border-radius: 14px;
+
+            color: #2DD4BF;
+
+            font-size: 23px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* JOURNEY */
+
+        .journey-item {
+            position: relative;
+
+            padding: 5px 0 30px 35px;
+
+            border-left: 2px solid rgba(20,184,166,0.4);
+        }
+
+        .journey-item:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+
+        .journey-item::before {
+            content: "";
+
+            position: absolute;
+
+            width: 13px;
+            height: 13px;
+
+            background: #14B8A6;
+
+            border: 3px solid #1F2937;
+
+            border-radius: 50%;
+
+            left: -8px;
+            top: 8px;
+
+            box-shadow: 0 0 10px rgba(20,184,166,0.5);
+        }
+
+
+        /* SKILL TAGS */
+
+        .interest-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            background: rgba(31,41,55,0.9);
+
+            border: 1px solid #374151;
+
+            padding: 11px 17px;
+
+            border-radius: 30px;
+
+            color: #D1D5DB;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .interest-tag:hover {
+            color: #2DD4BF;
+            border-color: #14B8A6;
+            transform: translateY(-4px);
+        }
+
+
+        /* PHILOSOPHY */
+
+        .philosophy-box {
+            background: linear-gradient(
+                120deg,
+                #1F2937,
+                #111827
+            );
+
+            border: 1px solid rgba(20,184,166,0.4);
+
+            border-radius: 18px;
+
+            padding: 40px 25px;
+
+            text-align: center;
+        }
+
+
+        /* SOCIAL */
+
+        .social-link {
+            width: 46px;
+            height: 46px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #1F2937;
+
+            border: 1px solid #374151;
+
+            border-radius: 12px;
+
+            color: #D1D5DB;
+
+            font-size: 19px;
+
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #0D9488;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+
+        /* BUTTON */
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            background: #0D9488;
+
+            color: white;
+
+            padding: 13px 25px;
+
+            border-radius: 10px;
+
+            font-weight: 700;
+
+            transition: all 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            background: #0F766E;
+            transform: translateY(-4px);
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 640px) {
+
+            nav .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav .space-x-4 {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 3px;
+            }
+
+            nav .space-x-4 a {
+                font-size: 12px;
+                padding: 6px;
+            }
+
+            .section-title {
+                font-size: 1.65rem;
+            }
+
+            .philosophy-box {
+                padding: 28px 18px;
+            }
+
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
     </style>
+
 </head>
+
+
 <body class="bg-gradient-to-br from-gray-900 to-black text-white antialiased min-h-screen flex flex-col">
+
+
+    <!-- NAVIGATION -->
+
     <nav class="bg-gray-800 shadow-md p-4 sticky top-0 z-50">
+
         <div class="container mx-auto flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-extrabold text-teal-400 rounded-md p-2 hover:bg-gray-700 transition duration-300">Veisha Baqir</a>
+
+            <a href="index.html"
+               class="text-2xl font-extrabold text-teal-400 rounded-md p-2 hover:bg-gray-700 transition duration-300">
+
+                Veisha Baqir
+
+            </a>
+
+
             <div class="space-x-4">
-                <a href="index.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
-                    &larr; Back to Home
+
+                <a href="index.html"
+                   class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+
+                    Home
+
                 </a>
-                <a href="index.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">Home</a>
-                <a href="about.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">About</a>
-                <a href="skills.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">Skills</a>
-                <a href="projects.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">Projects</a>
-                <a href="contact.html" class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">Contact</a>
+
+                <a href="about.html"
+                   class="text-teal-300 font-bold px-3 py-2 rounded-md bg-gray-700">
+
+                    About
+
+                </a>
+
+                <a href="skills.html"
+                   class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+
+                    Skills
+
+                </a>
+
+                <a href="projects.html"
+                   class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+
+                    Projects
+
+                </a>
+
+                <a href="contact.html"
+                   class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+
+                    Contact
+
+                </a>
+
             </div>
+
         </div>
+
     </nav>
 
-    <main class="flex-grow py-16 px-4">
-        <div class="container mx-auto max-w-4xl bg-gradient-to-br from-gray-900 to-black p-10 rounded-2xl shadow-xl border border-gray-700 animate-fadeInScale main-content-box transition-all duration-300">
-            <h1 class="text-5xl font-extrabold text-white mb-10 text-center border-b-4 pb-4 border-teal-400 animate-slideInUp" style="animation-delay: 0.2s;">About Me</h1>
 
-            <div class="grid grid-cols-1 gap-10 items-center">
-                <div class="text-lg text-gray-300 leading-relaxed space-y-6">
-                    <p class="animate-slideInUp" style="animation-delay: 0.4s;">
-                        Hello! I'm <span class="font-bold text-teal-400">Veisha Baqir</span>, a passionate and dedicated Mathematics Student. My academic journey has instilled in me a strong foundation in analytical thinking, complex problem-solving, and logical reasoning, skills which I eagerly apply to real-world challenges.
+
+    <main class="flex-grow">
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="container mx-auto px-4 py-16">
+
+            <div class="main-content-box max-w-5xl mx-auto p-8 md:p-14 animate-fadeInScale glow-effect">
+
+                <div class="text-center mb-10">
+
+                    <div class="icon-box mx-auto floating">
+
+                        <i class="fas fa-user-graduate"></i>
+
+                    </div>
+
+
+                    <p class="text-teal-400 uppercase tracking-widest font-bold text-sm mb-4">
+
+                        Get to Know Me
+
                     </p>
-                    <p class="animate-slideInUp" style="animation-delay: 0.6s;">
-                        My interest extends beyond theoretical concepts; I am fascinated by how mathematical principles underpin various technological innovations, from algorithms to data structures. I thrive on building innovative solutions and constantly learning new technologies to bridge the gap between abstract mathematics and practical application.
-                    </p>
-                    <p class="animate-slideInUp" style="animation-delay: 0.8s;">
-                        I am proficient in <span class="font-semibold text-teal-300">Python</span> for scripting and data manipulation, and skilled in <span class="font-semibold text-teal-300">Excel, Dashboards, Power Pivot, and Power Query</span> for robust data analysis and visualization. These tools allow me to translate complex data into clear, actionable insights.
-                    </p>
-                    <p class="animate-slideInUp" style="animation-delay: 1.0s;">
-                        Outside of my studies and technical pursuits, I enjoy [mention a hobby or two, e.g., reading, coding challenges, playing chess]. I believe in continuous self-improvement and leveraging my mathematical foundation to make a positive impact in the world.
-                    </p>
+
+
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-5">
+
+                        About <span class="gradient-text">Me</span>
+
+                    </h1>
+
+
+                    <div class="w-24 h-1 bg-teal-400 mx-auto rounded-full"></div>
+
                 </div>
+
+
+                <div class="max-w-3xl mx-auto text-center space-y-6 text-gray-300 text-lg leading-8">
+
+                    <p>
+
+                        Hello! I'm <span class="font-bold text-teal-400">Veisha Baqir</span>,
+                        a Mathematics student with a strong interest in technology,
+                        innovation and problem-solving.
+
+                    </p>
+
+
+                    <p>
+
+                        My academic journey has helped me develop analytical thinking,
+                        logical reasoning and the ability to approach complex problems
+                        step by step. I enjoy using these abilities to explore how
+                        mathematics connects with modern technology.
+
+                    </p>
+
+
+                    <p>
+
+                        From developing responsive websites and Python applications
+                        to exploring Machine Learning, Generative AI and data analysis,
+                        I am continuously learning and building practical projects.
+
+                    </p>
+
+
+                    <p>
+
+                        I have also explored RAG application development,
+                        Prompt Engineering and workflow automation using n8n.
+                        Every new project gives me an opportunity to improve
+                        my knowledge and turn ideas into practical solutions.
+
+                    </p>
+
+                </div>
+
+
+                <div class="flex flex-wrap justify-center gap-3 mt-10">
+
+                    <span class="interest-tag">
+                        <i class="fas fa-brain text-teal-400"></i>
+                        Analytical Thinking
+                    </span>
+
+                    <span class="interest-tag">
+                        <i class="fas fa-lightbulb text-teal-400"></i>
+                        Creative Learning
+                    </span>
+
+                    <span class="interest-tag">
+                        <i class="fas fa-code text-teal-400"></i>
+                        Development
+                    </span>
+
+                </div>
+
             </div>
 
-            <div class="mt-16 text-center">
-                <h2 class="text-4xl font-extrabold text-white mb-6 animate-slideInUp" style="animation-delay: 1.2s;">My Philosophy</h2>
-                <p class="text-xl text-gray-200 italic max-w-2xl mx-auto p-4 bg-gray-800 rounded-lg shadow-inner border border-gray-600 animate-slideInUp" style="animation-delay: 1.4s;">
-                    "Mathematics is the language of the universe, and through its principles, we can unlock endless possibilities in technology and beyond. I strive to use this language to build meaningful solutions and contribute to innovation."
-                </p>
+        </section>
+
+
+
+        <!-- MY JOURNEY -->
+
+        <section class="container mx-auto px-4 py-12">
+
+            <h2 class="section-title">
+
+                My Learning Journey
+
+            </h2>
+
+
+            <p class="section-description">
+
+                My journey is about connecting mathematical knowledge
+                with practical technology and continuously exploring
+                new possibilities.
+
+            </p>
+
+
+            <div class="max-w-4xl mx-auto main-content-box p-8 md:p-10">
+
+
+                <div class="journey-item">
+
+                    <h3 class="text-xl font-bold text-teal-300 mb-2">
+
+                        Mathematics Foundation
+
+                    </h3>
+
+
+                    <p class="text-gray-400 leading-7">
+
+                        Developing a foundation in mathematical concepts,
+                        logical reasoning, optimization and analytical
+                        problem-solving.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="journey-item">
+
+                    <h3 class="text-xl font-bold text-teal-300 mb-2">
+
+                        Programming & Web Development
+
+                    </h3>
+
+
+                    <p class="text-gray-400 leading-7">
+
+                        Exploring Python, HTML, CSS and JavaScript
+                        while creating different websites and practical
+                        programming projects.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="journey-item">
+
+                    <h3 class="text-xl font-bold text-teal-300 mb-2">
+
+                        Data Analysis & Visualization
+
+                    </h3>
+
+
+                    <p class="text-gray-400 leading-7">
+
+                        Learning to organize, analyze and present data
+                        through Microsoft Excel, dashboard design,
+                        Power Query and Power Pivot.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="journey-item">
+
+                    <h3 class="text-xl font-bold text-teal-300 mb-2">
+
+                        Artificial Intelligence & Automation
+
+                    </h3>
+
+
+                    <p class="text-gray-400 leading-7">
+
+                        Exploring Machine Learning, Generative AI,
+                        RAG application development, Prompt Engineering
+                        and n8n workflow automation.
+
+                    </p>
+
+                </div>
+
+
             </div>
-        </div>
+
+        </section>
+
+
+
+        <!-- AREAS OF INTEREST -->
+
+        <section class="container mx-auto px-4 py-16">
+
+            <h2 class="section-title">
+
+                What I'm Passionate About
+
+            </h2>
+
+
+            <p class="section-description">
+
+                These are the areas I enjoy exploring, learning about
+                and applying through practical projects.
+
+            </p>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+                <!-- MATHEMATICS -->
+
+                <div class="info-card">
+
+                    <div class="icon-box">
+
+                        <i class="fas fa-square-root-variable"></i>
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+
+                        Mathematics
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-7">
+
+                        Exploring mathematical concepts and using
+                        analytical thinking to understand and solve
+                        different problems.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- MACHINE LEARNING -->
+
+                <div class="info-card">
+
+                    <div class="icon-box">
+
+                        <i class="fas fa-brain"></i>
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+
+                        Machine Learning
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-7">
+
+                        Understanding how algorithms learn from data,
+                        identify patterns and make predictions.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- GENERATIVE AI -->
+
+                <div class="info-card">
+
+                    <div class="icon-box">
+
+                        <i class="fas fa-robot"></i>
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+
+                        Generative AI
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-7">
+
+                        Exploring AI-powered applications,
+                        RAG systems and effective Prompt Engineering.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- WEB DEVELOPMENT -->
+
+                <div class="info-card">
+
+                    <div class="icon-box">
+
+                        <i class="fas fa-laptop-code"></i>
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+
+                        Web Development
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-7">
+
+                        Building responsive and interactive websites
+                        using modern web technologies.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- DATA ANALYSIS -->
+
+                <div class="info-card">
+
+                    <div class="icon-box">
+
+                        <i class="fas fa-chart-line"></i>
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+
+                        Data Analysis
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-7">
+
+                        Working with Excel, dashboards and data
+                        transformation tools to understand information.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- AUTOMATION -->
+
+                <div class="info-card">
+
+                    <div class="icon-box">
+
+                        <i class="fas fa-diagram-project"></i>
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold text-white mb-3">
+
+                        Workflow Automation
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-7">
+
+                        Exploring n8n workflows and API integrations
+                        to connect applications and automate tasks.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PERSONAL STRENGTHS -->
+
+        <section class="container mx-auto px-4 py-12">
+
+            <h2 class="section-title">
+
+                What Defines Me
+
+            </h2>
+
+
+            <p class="section-description">
+
+                The qualities and approaches that guide my learning
+                and development.
+
+            </p>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+
+                <div class="info-card text-center">
+
+                    <div class="icon-box mx-auto">
+
+                        <i class="fas fa-puzzle-piece"></i>
+
+                    </div>
+
+
+                    <h3 class="font-bold text-white mb-2">
+
+                        Problem Solving
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-6">
+
+                        Breaking complex problems into manageable steps.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="info-card text-center">
+
+                    <div class="icon-box mx-auto">
+
+                        <i class="fas fa-magnifying-glass"></i>
+
+                    </div>
+
+
+                    <h3 class="font-bold text-white mb-2">
+
+                        Curiosity
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-6">
+
+                        Exploring new ideas and understanding how things work.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="info-card text-center">
+
+                    <div class="icon-box mx-auto">
+
+                        <i class="fas fa-book-open"></i>
+
+                    </div>
+
+
+                    <h3 class="font-bold text-white mb-2">
+
+                        Continuous Learning
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-6">
+
+                        Improving knowledge through learning and practice.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="info-card text-center">
+
+                    <div class="icon-box mx-auto">
+
+                        <i class="fas fa-paint-brush"></i>
+
+                    </div>
+
+
+                    <h3 class="font-bold text-white mb-2">
+
+                        Creativity
+
+                    </h3>
+
+
+                    <p class="text-gray-400 text-sm leading-6">
+
+                        Turning ideas into useful and meaningful projects.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MY PHILOSOPHY -->
+
+        <section class="container mx-auto px-4 py-16">
+
+            <div class="philosophy-box max-w-4xl mx-auto glow-effect">
+
+
+                <div class="text-4xl text-teal-400 mb-6">
+
+                    <i class="fas fa-quote-left"></i>
+
+                </div>
+
+
+                <p class="text-teal-400 uppercase tracking-widest font-bold text-sm mb-5">
+
+                    My Philosophy
+
+                </p>
+
+
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white leading-relaxed mb-6">
+
+                    "Think logically, learn continuously
+                    and create something meaningful."
+
+                </h2>
+
+
+                <p class="text-gray-400 leading-7 max-w-2xl mx-auto">
+
+                    I believe that knowledge becomes more valuable
+                    when we apply it. My goal is to keep learning,
+                    exploring technology and using my mathematical
+                    background to develop practical solutions.
+
+                </p>
+
+
+                <div class="text-4xl text-teal-400 mt-6">
+
+                    <i class="fas fa-quote-right"></i>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CONNECT WITH ME -->
+
+        <section class="container mx-auto px-4 py-12 mb-10">
+
+            <div class="main-content-box max-w-4xl mx-auto text-center p-8 md:p-12">
+
+
+                <div class="icon-box mx-auto">
+
+                    <i class="fas fa-handshake"></i>
+
+                </div>
+
+
+                <h2 class="text-3xl font-extrabold text-white mb-4">
+
+                    Let's Connect!
+
+                </h2>
+
+
+                <p class="text-gray-400 leading-8 max-w-2xl mx-auto mb-8">
+
+                    I'm always interested in learning new things,
+                    exploring innovative ideas and connecting with
+                    people who share an interest in mathematics,
+                    technology and artificial intelligence.
+
+                </p>
+
+
+                <a href="contact.html" class="primary-btn">
+
+                    <i class="fas fa-envelope"></i>
+
+                    Get In Touch
+
+                </a>
+
+
+                <div class="flex justify-center gap-4 mt-9">
+
+
+                    <a href="https://github.com/veishabaqir"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-link"
+                       aria-label="GitHub">
+
+                        <i class="fab fa-github"></i>
+
+                    </a>
+
+
+                    <a href="https://linkedin.com/in/veisha-bakir-aa794130a"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-link"
+                       aria-label="LinkedIn">
+
+                        <i class="fab fa-linkedin-in"></i>
+
+                    </a>
+
+
+                    <a href="https://medium.com/@veishabakir"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-link"
+                       aria-label="Medium">
+
+                        <i class="fab fa-medium"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
     </main>
 
+
+
+    <!-- FOOTER -->
+
     <footer class="bg-gray-800 text-white p-6 text-center text-sm">
+
         <div class="container mx-auto">
-            &copy; 2025 Veisha Baqir. All rights reserved.
-            <div class="mt-2 space-x-4">
-                <a href="#" class="hover:text-teal-300 transition duration-300">GitHub</a>
-                <a href="#" class="hover:text-teal-300 transition duration-300">LinkedIn</a>
-                <a href="#" class="hover:text-teal-300 transition duration-300">Twitter</a>
+
+            <p>
+                &copy; 2026 Veisha Baqir. All rights reserved.
+            </p>
+
+
+            <div class="mt-4 flex justify-center gap-6">
+
+                <a href="https://github.com/veishabaqir"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hover:text-teal-300 transition">
+
+                    GitHub
+
+                </a>
+
+
+                <a href="https://linkedin.com/in/veisha-bakir-aa794130a"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hover:text-teal-300 transition">
+
+                    LinkedIn
+
+                </a>
+
+
+                <a href="https://medium.com/@veishabakir"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hover:text-teal-300 transition">
+
+                    Medium
+
+                </a>
+
             </div>
+
+
+            <p class="text-gray-500 text-xs mt-4">
+
+                Designed with creativity and passion for technology.
+
+            </p>
+
         </div>
+
     </footer>
+
+
 </body>
 </html>
