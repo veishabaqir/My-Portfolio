@@ -1,1139 +1,1458 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Veisha Baqir | Mathematics Student & Developer</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="stylesheet" href="styles.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-
-        * {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230F172A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 46v-4h-2v4H0v2h2v4h4v-4h2v-2zm0-20v-4h-2v4H0v2h2v4h4v-4h2v-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-
-            background-repeat: repeat;
-            background-size: 60px 60px;
-            background-color: #0F172A;
-
-            overflow-x: hidden;
-        }
-
-
-        /* ANIMATIONS */
-
-        @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .animate-fadeInScale {
-            animation: fadeInScale 0.8s ease-out forwards;
-        }
-
-
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-slideInUp {
-            animation: slideInUp 0.8s ease-out forwards;
-        }
-
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-12px);
-            }
-        }
-
-        .floating {
-            animation: float 4s ease-in-out infinite;
-        }
-
-
-        @keyframes glow {
-            0%, 100% {
-                box-shadow: 0 0 10px rgba(20,184,166,0.1);
-            }
-
-            50% {
-                box-shadow: 0 0 25px rgba(20,184,166,0.3);
-            }
-        }
-
-        .glow-effect {
-            animation: glow 3s infinite;
-        }
-
-
-        /* HERO SECTION */
-
-        .hero-box {
-            background: linear-gradient(
-                135deg,
-                rgba(31,41,55,0.97),
-                rgba(15,23,42,0.98)
-            );
-
-            border: 1px solid rgba(55,65,81,0.7);
-
-            box-shadow:
-                0 20px 40px rgba(0,0,0,0.35),
-                0 0 30px rgba(20,184,166,0.04);
-
-            border-radius: 22px;
-
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-box::before {
-            content: "";
-
-            position: absolute;
-
-            width: 250px;
-            height: 250px;
-
-            background: rgba(20,184,166,0.08);
-
-            border-radius: 50%;
-
-            filter: blur(60px);
-
-            top: -100px;
-            right: -80px;
-
-            pointer-events: none;
-        }
-
-
-        /* TEXT */
-
-        .gradient-text {
-            background: linear-gradient(
-                90deg,
-                #2DD4BF,
-                #14B8A6,
-                #5EEAD4
-            );
-
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-
-        /* TAGS */
-
-        .tech-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-
-            padding: 10px 16px;
-
-            background: rgba(31,41,55,0.8);
-
-            border: 1px solid rgba(75,85,99,0.6);
-
-            border-radius: 30px;
-
-            color: #D1D5DB;
-
-            font-size: 13px;
-            font-weight: 600;
-
-            transition: all 0.3s ease;
-        }
-
-        .tech-tag:hover {
-            border-color: #14B8A6;
-            color: #2DD4BF;
-            transform: translateY(-4px);
-        }
-
-
-        /* CARDS */
-
-        .feature-card {
-            background: linear-gradient(
-                145deg,
-                #1F2937,
-                #111827
-            );
-
-            border: 1px solid rgba(55,65,81,0.6);
-
-            border-radius: 16px;
-
-            padding: 28px;
-
-            transition: all 0.35s ease;
-
-            height: 100%;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-8px);
-
-            border-color: #14B8A6;
-
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-        }
-
-        .feature-icon {
-            width: 55px;
-            height: 55px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: rgba(20,184,166,0.12);
-
-            border: 1px solid rgba(20,184,166,0.2);
-
-            border-radius: 14px;
-
-            color: #2DD4BF;
-
-            font-size: 24px;
-
-            margin-bottom: 18px;
-        }
-
-
-        /* SECTION */
-
-        .section-heading {
-            font-size: 2rem;
-            font-weight: 800;
-            color: white;
-            text-align: center;
-        }
-
-        .section-subtitle {
-            color: #9CA3AF;
-            text-align: center;
-            max-width: 650px;
-            margin: 12px auto 40px;
-            line-height: 1.8;
-        }
-
-
-        /* ABOUT STRIP */
-
-        .about-strip {
-            background: linear-gradient(
-                120deg,
-                #1F2937,
-                #111827
-            );
-
-            border: 1px solid rgba(55,65,81,0.6);
-
-            border-left: 4px solid #14B8A6;
-
-            border-radius: 14px;
-
-            padding: 25px;
-        }
-
-
-        /* BUTTONS */
-
-        .primary-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-
-            background: #0D9488;
-            color: white;
-
-            padding: 14px 26px;
-
-            border-radius: 10px;
-
-            font-weight: 700;
-
-            transition: all 0.3s ease;
-        }
-
-        .primary-btn:hover {
-            background: #0F766E;
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(20,184,166,0.2);
-        }
-
-        .secondary-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-
-            background: #E5E7EB;
-            color: #111827;
-
-            padding: 14px 26px;
-
-            border-radius: 10px;
-
-            font-weight: 700;
-
-            transition: all 0.3s ease;
-        }
-
-        .secondary-btn:hover {
-            background: white;
-            transform: translateY(-4px);
-        }
-
-
-        /* SOCIAL LINKS */
-
-        .social-link {
-            width: 45px;
-            height: 45px;
-
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-
-            background: #1F2937;
-
-            border: 1px solid #374151;
-
-            border-radius: 12px;
-
-            color: #D1D5DB;
-
-            font-size: 19px;
-
-            transition: all 0.3s ease;
-        }
-
-        .social-link:hover {
-            background: #0D9488;
-            color: white;
-            transform: translateY(-5px);
-        }
-
-
-        /* MOBILE */
-
-        @media(max-width: 640px) {
-
-            nav .container {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            nav .space-x-4 {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 3px;
-            }
-
-            nav .space-x-4 a {
-                font-size: 12px;
-                padding: 6px;
-            }
-
-            .hero-box {
-                padding: 28px 18px;
-            }
-
-            .hero-title {
-                font-size: 2.3rem !important;
-            }
-
-            .section-heading {
-                font-size: 1.7rem;
-            }
-
-        }
-
-        @media(prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Veisha Baqir | Digital Portfolio</title>
+<meta name="description" content="Explore Veisha Baqir's portfolio, projects, digital artifacts, mathematics and technology.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0b1215;
+  --surface:#121e22;
+  --surface2:#192a2d;
+  --text:#f3fafa;
+  --muted:#9aacab;
+  --accent:#45dbc5;
+  --accent2:#8bfff0;
+  --border:rgba(69,219,197,.17);
+  --shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 10% 10%,#124b4430,transparent 40%),
+    radial-gradient(ellipse at 90% 80%,#124b6230,transparent 40%);
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+.container {
+  width:88%;
+  max-width:1180px;
+  margin:auto;
+}
+
+/* SCROLL BAR */
+
+#scrollProgress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  background:var(--accent);
+  box-shadow:0 0 15px var(--accent);
+  z-index:3000;
+}
+
+/* MOUSE GLOW */
+
+#mouseGlow {
+  position:fixed;
+  width:320px;
+  height:320px;
+  background:radial-gradient(circle,#45dbc51c,transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:-1;
+}
+
+/* NAVIGATION */
+
+nav {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:2000;
+  background:rgba(11,18,21,.82);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-content {
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.logo span {
+  color:var(--accent);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+  list-style:none;
+}
+
+.nav-links a {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  transition:.3s;
+  position:relative;
+}
+
+.nav-links a::after {
+  content:"";
+  position:absolute;
+  bottom:-8px;
+  left:0;
+  height:2px;
+  width:0;
+  background:var(--accent);
+  transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color:var(--accent);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width:100%;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:none;
+  color:var(--accent);
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height:100vh;
+  padding:150px 0 100px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.hero-grid {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:
+    linear-gradient(#45dbc510 1px,transparent 1px),
+    linear-gradient(90deg,#45dbc510 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+  animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  to {background-position:55px 55px;}
+}
+
+.glow-orb {
+  position:absolute;
+  width:380px;
+  height:380px;
+  border-radius:50%;
+  background:var(--accent);
+  filter:blur(130px);
+  opacity:.13;
+  z-index:-1;
+  pointer-events:none;
+  animation:orbFloat 9s ease-in-out infinite alternate;
+}
+
+.orb-one {right:4%;top:10%;}
+.orb-two {
+  left:5%;
+  bottom:0;
+  background:#148cb6;
+  animation-delay:-4s;
+}
+
+@keyframes orbFloat {
+  from {transform:translate(0,0) scale(.8);}
+  to {transform:translate(-55px,50px) scale(1.25);}
+}
+
+.hero-content {
+  position:relative;
+  max-width:850px;
+}
+
+.tag {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 16px;
+  color:var(--accent);
+  border:1px solid var(--border);
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  background:#45dbc509;
+  animation:fadeUp .8s both;
+}
+
+.tag-dot {
+  width:7px;
+  height:7px;
+  background:var(--accent);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--accent);
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {opacity:.3;transform:scale(.7);}
+}
+
+.hero h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(44px,8vw,88px);
+  line-height:1.12;
+  letter-spacing:-4px;
+  margin:28px 0 15px;
+  animation:fadeUp 1s both;
+}
+
+.hero h1 span {
+  color:var(--accent);
+  text-shadow:0 0 35px #45dbc52c;
+}
+
+.hero h2 {
+  font-size:clamp(18px,3vw,27px);
+  color:var(--muted);
+  font-weight:500;
+  animation:fadeUp 1.2s both;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:700px;
+  margin:25px 0 30px;
+  font-size:15px;
+  animation:fadeUp 1.4s both;
+}
+
+.typing {
+  color:var(--accent);
+  font-weight:700;
+}
+
+.typing::after {
+  content:"|";
+  animation:blink .7s infinite;
+}
+
+@keyframes blink {
+  50% {opacity:0;}
+}
+
+@keyframes fadeUp {
+  from {opacity:0;transform:translateY(35px);filter:blur(5px);}
+  to {opacity:1;transform:translateY(0);filter:blur(0);}
+}
+
+.hero-buttons {
+  animation:fadeUp 1.6s both;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 23px;
+  border-radius:7px;
+  background:var(--accent);
+  color:#081817;
+  font-weight:800;
+  font-size:12px;
+  margin:5px 8px 5px 0;
+  border:1px solid var(--accent);
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.btn:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 35px #45dbc542;
+}
+
+.btn-outline {
+  background:transparent;
+  color:var(--accent);
+}
+
+.particle {
+  position:absolute;
+  color:var(--accent);
+  opacity:.17;
+  font-size:28px;
+  pointer-events:none;
+  animation:float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {transform:translateY(-35px) rotate(15deg);}
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding:105px 0;
+  position:relative;
+}
+
+.section-heading {
+  margin-bottom:50px;
+}
+
+.section-heading small {
+  color:var(--accent);
+  letter-spacing:4px;
+  font-weight:800;
+  font-size:11px;
+}
+
+.section-heading h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(29px,4vw,42px);
+  margin:10px 0;
+  display:table;
+  position:relative;
+}
+
+.section-heading h2::after {
+  content:"";
+  position:absolute;
+  width:0;
+  height:3px;
+  left:0;
+  bottom:-9px;
+  background:var(--accent);
+  transition:width 1s ease;
+}
+
+.section-heading.show h2::after {
+  width:75%;
+}
+
+.section-heading p {
+  color:var(--muted);
+  max-width:700px;
+  font-size:14px;
+  margin-top:17px;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:40px;
+  align-items:center;
+}
+
+.about-text p {
+  color:var(--muted);
+  margin-bottom:18px;
+  font-size:14px;
+}
+
+.about-box {
+  padding:38px 25px;
+  text-align:center;
+  border:1px solid var(--border);
+  background:linear-gradient(140deg,#172c2e,#101a1e);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  transition:.4s;
+}
+
+.about-box:hover {
+  transform:translateY(-8px) rotate(1deg);
+  border-color:var(--accent);
+}
+
+.math-symbol {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:95px;
+  font-weight:800;
+  color:var(--accent);
+  text-shadow:0 0 40px #45dbc55a;
+  animation:symbolPulse 4s ease-in-out infinite;
+}
+
+@keyframes symbolPulse {
+  50% {transform:scale(1.1) rotate(5deg);}
+}
+
+/* SKILLS */
+
+.skills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.skill {
+  padding:12px 18px;
+  background:var(--surface);
+  color:var(--accent);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
+  transition:.35s;
+}
+
+.skill:hover {
+  background:var(--accent);
+  color:#071514;
+  transform:translateY(-7px) scale(1.04);
+  box-shadow:0 8px 25px #45dbc526;
+}
+
+/* CARDS */
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  perspective:1000px;
+}
+
+.card {
+  position:relative;
+  padding:28px;
+  background:linear-gradient(145deg,#162428,#10191c);
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+
+.card::before {
+  content:"";
+  position:absolute;
+  width:180%;
+  height:180%;
+  top:-140%;
+  left:-50%;
+  background:linear-gradient(120deg,transparent 40%,#45dbc526 50%,transparent 60%);
+  transform:rotate(25deg);
+  transition:top .8s,left .8s;
+  pointer-events:none;
+}
+
+.card:hover::before {
+  top:20%;
+  left:20%;
+}
+
+.card:hover {
+  border-color:var(--accent);
+  box-shadow:0 20px 45px #0005,0 0 20px #45dbc51b;
+}
+
+.card-icon {
+  font-size:32px;
+  margin-bottom:18px;
+  display:inline-block;
+  transition:.4s;
+}
+
+.card:hover .card-icon {
+  transform:translateY(-6px) rotate(8deg) scale(1.15);
+}
+
+.card h3 {
+  font-size:18px;
+  margin-bottom:12px;
+}
+
+.card p {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.project-card {
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+}
+
+.project-link {
+  display:inline-block;
+  margin-top:auto;
+  padding-top:22px;
+  font-size:12px;
+  color:var(--accent);
+  font-weight:800;
+  transition:.3s;
+}
+
+.project-link:hover {
+  transform:translateX(6px);
+}
+
+/* ARTIFACTS */
+
+.artifact-card {
+  border-top:3px solid var(--accent);
+}
+
+.demo {
+  margin-top:22px;
+  padding:19px;
+  background:#0b1518;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+.demo strong {
+  font-size:13px;
+  color:var(--accent);
+}
+
+.demo label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin:13px 0 5px;
+}
+
+.demo input,
+.demo select {
+  width:100%;
+  padding:11px;
+  border-radius:6px;
+  color:white;
+  background:#152326;
+  border:1px solid var(--border);
+  outline:none;
+}
+
+.demo input:focus,
+.demo select:focus {
+  border-color:var(--accent);
+}
+
+.demo-result {
+  padding:15px;
+  margin-top:15px;
+  background:#142225;
+  color:var(--accent);
+  border-radius:7px;
+  font-size:12px;
+  overflow-wrap:anywhere;
+  line-height:2;
+  min-height:50px;
+}
+
+/* CONTACT */
+
+.contact-box {
+  text-align:center;
+  padding:45px 25px;
+}
+
+.socials {
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  margin:25px 0;
+}
+
+.socials a {
+  color:var(--accent);
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.socials a:hover {
+  transform:translateY(-4px);
+  text-shadow:0 0 15px var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--border);
+  padding:35px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer span {
+  color:var(--accent);
+}
+
+/* BACK TO TOP */
+
+#backTop {
+  position:fixed;
+  right:25px;
+  bottom:25px;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid var(--accent);
+  background:var(--surface);
+  color:var(--accent);
+  font-size:23px;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(20px);
+  transition:.3s;
+  z-index:1500;
+}
+
+#backTop.visible {
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+
+#backTop:hover {
+  background:var(--accent);
+  color:#101719;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .grid {grid-template-columns:repeat(2,1fr);}
+  .nav-links {gap:15px;}
+}
+
+@media(max-width:650px) {
+  .nav-content {min-height:70px;}
+
+  .menu-btn {display:block;}
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    padding:25px 6%;
+    flex-direction:column;
+    align-items:flex-start;
+    background:#101c20;
+    border-bottom:1px solid var(--border);
+  }
+
+  .nav-links.open {display:flex;}
+
+  .grid {grid-template-columns:1fr;}
+  .about-grid {grid-template-columns:1fr;}
+  .hero h1 {letter-spacing:-2px;}
+  section {padding:75px 0;}
+  .container {width:90%;}
+  #mouseGlow {display:none;}
+  .glow-orb {width:200px;height:200px;filter:blur(80px);}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
 </head>
 
+<body>
 
-<body class="bg-gradient-to-br from-gray-900 to-black text-white antialiased min-h-screen flex flex-col">
+<div id="scrollProgress"></div>
+<div id="mouseGlow"></div>
 
+<button id="backTop" aria-label="Back to top">↑</button>
 
-    <!-- NAVIGATION BAR -->
+<!-- NAVIGATION -->
+<nav>
+  <div class="container nav-content">
 
-    <nav class="bg-gray-800 shadow-md p-4 sticky top-0 z-50">
+    <a href="#home" class="logo">VEISHA<span>.</span></a>
 
-        <div class="container mx-auto flex justify-between items-center">
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
 
-            <a href="index.html"
-               class="text-2xl font-extrabold text-teal-400 rounded-md p-2 hover:bg-gray-700 transition duration-300">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#artifacts">Digital Artifacts</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
 
-                Veisha Baqir
+  </div>
+</nav>
 
-            </a>
+<!-- HERO -->
+<header class="hero" id="home">
 
+  <div class="hero-grid"></div>
+  <div class="glow-orb orb-one"></div>
+  <div class="glow-orb orb-two"></div>
 
-            <div class="space-x-4">
+  <span class="particle" style="top:22%;left:9%">∑</span>
+  <span class="particle" style="top:65%;left:83%;animation-delay:2s">π</span>
+  <span class="particle" style="top:35%;left:72%;animation-delay:3s">∞</span>
+  <span class="particle" style="top:78%;left:22%;animation-delay:1s">λ</span>
+  <span class="particle" style="top:15%;left:55%;animation-delay:4s">√</span>
 
-                <a href="index.html"
-                   class="text-teal-300 font-bold px-3 py-2 rounded-md bg-gray-700">
+  <div class="container hero-content">
 
-                    Home
+    <div class="tag">
+      <span class="tag-dot"></span>
+      MATHEMATICS · TECHNOLOGY · INNOVATION
+    </div>
 
-                </a>
+    <h1>
+      Hi, I'm<br>
+      <span>Veisha Baqir.</span>
+    </h1>
 
-                <a href="about.html"
-                   class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+    <h2>Mathematics Student & Technology Enthusiast</h2>
 
-                    About
+    <p>
+      Exploring <span class="typing" id="typing"></span>.
+      I love connecting mathematical thinking with modern technology,
+      creating interactive digital experiences and developing
+      practical solutions through data and innovation.
+    </p>
 
-                </a>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn">Explore My Work ↗</a>
+      <a href="#contact" class="btn btn-outline">Let's Connect</a>
+    </div>
 
-                <a href="skills.html"
-                   class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+  </div>
+</header>
 
-                    Skills
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
 
-                </a>
+    <div class="section-heading reveal">
+      <small>01 / ABOUT ME</small>
+      <h2>Beyond Mathematics.</h2>
+      <p>Connecting analytical thinking with creativity and technology.</p>
+    </div>
 
-                <a href="projects.html"
-                   class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+    <div class="about-grid">
 
-                    Projects
+      <div class="about-text reveal">
+        <p>
+          I am a Mathematics student at Bahauddin Zakariya University,
+          Multan, interested in exploring the relationship between
+          mathematics and modern technology.
+        </p>
 
-                </a>
+        <p>
+          My interests include Machine Learning, Generative AI,
+          Data Analysis, Optimization Theory, Cryptography
+          and Web Development.
+        </p>
 
-                <a href="contact.html"
-                   class="text-gray-300 hover:text-teal-300 font-medium px-3 py-2 rounded-md hover:bg-gray-700 transition duration-300">
+        <p>
+          I enjoy transforming theoretical knowledge into practical
+          projects, learning new technologies and building
+          interactive digital experiences.
+        </p>
 
-                    Contact
+        <a href="https://github.com/veishabaqir" target="_blank"
+           rel="noopener" class="btn">Explore My GitHub ↗</a>
+      </div>
 
-                </a>
+      <div class="about-box reveal">
+        <div class="math-symbol">∑</div>
+        <h3>Think. Analyze. Create.</h3>
+        <p>Where mathematics meets technology.</p>
+      </div>
 
-            </div>
+    </div>
+  </div>
+</section>
 
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <small>02 / MY EXPERTISE</small>
+      <h2>Skills & Technologies.</h2>
+      <p>Tools and technologies I work with and continue to explore.</p>
+    </div>
+
+    <div class="skills reveal">
+      <span class="skill">Python</span>
+      <span class="skill">HTML</span>
+      <span class="skill">CSS</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">Machine Learning</span>
+      <span class="skill">Generative AI</span>
+      <span class="skill">Prompt Engineering</span>
+      <span class="skill">Data Analysis</span>
+      <span class="skill">Microsoft Excel</span>
+      <span class="skill">Excel Dashboards</span>
+      <span class="skill">Excel Macros</span>
+      <span class="skill">Power Query</span>
+      <span class="skill">Power Pivot</span>
+      <span class="skill">Workflow Automation</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPLORE AREAS -->
+<section>
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <small>03 / WHAT I EXPLORE</small>
+      <h2>My Interests.</h2>
+    </div>
+
+    <div class="grid">
+
+      <div class="card reveal">
+        <div class="card-icon">⌨️</div>
+        <h3>Web Development</h3>
+        <p>Building responsive websites and interactive applications using modern web technologies.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Exploring Machine Learning, Generative AI and intelligent computational solutions.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon">📊</div>
+        <h3>Data Analysis</h3>
+        <p>Working with data, Excel dashboards, visualization and analytical techniques.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <small>04 / SELECTED WORK</small>
+      <h2>Featured Projects.</h2>
+      <p>Practical applications and projects developed during my learning journey.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card project-card reveal">
+        <div class="card-icon">🌦️</div>
+        <h3>Weather Forecast App</h3>
+        <p>A responsive weather application featuring weather information, temperature conversion and interactive UI.</p>
+        <a class="project-link" href="https://veishabaqir.github.io/weather-forecast/" target="_blank" rel="noopener">Explore Project ↗</a>
+      </div>
+
+      <div class="card project-card reveal">
+        <div class="card-icon">🎓</div>
+        <h3>CASPAM ExamHub</h3>
+        <p>An online examination platform with student authentication, examination management and administrative features.</p>
+        <a class="project-link" href="https://caspamexamhub.netlify.app/" target="_blank" rel="noopener">Explore Project ↗</a>
+      </div>
+
+      <div class="card project-card reveal">
+        <div class="card-icon">🎬</div>
+        <h3>Movie Booking System</h3>
+        <p>A project exploring movie booking functionality and interactive system design.</p>
+        <a class="project-link" href="https://github.com/veishabaqir/Movie_Booking_system" target="_blank" rel="noopener">View Source ↗</a>
+      </div>
+
+      <div class="card project-card reveal">
+        <div class="card-icon">📚</div>
+        <h3>Library Management System</h3>
+        <p>A system project designed around organizing library information and managing records.</p>
+      </div>
+
+      <div class="card project-card reveal">
+        <div class="card-icon">☕</div>
+        <h3>Daily Brew</h3>
+        <p>A coffee menu website focused on clean layouts and responsive web design.</p>
+      </div>
+
+      <div class="card project-card reveal">
+        <div class="card-icon">📋</div>
+        <h3>Student Information System</h3>
+        <p>A project focused on managing and organizing student-related information.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL ARTIFACTS -->
+<section id="artifacts">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <small>05 / INTERACTIVE LEARNING</small>
+      <h2>Digital Artifacts.</h2>
+      <p>Interactive demonstrations that combine mathematical concepts, computing and practical learning.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- RSA -->
+      <div class="card artifact-card reveal">
+        <div class="card-icon">🔐</div>
+        <h3>RSA Cryptosystem</h3>
+        <p>Explore a simplified numerical example of public-key encryption and decryption.</p>
+
+        <div class="demo">
+          <strong>Interactive RSA Demonstration</strong>
+
+          <label>Enter a message number (0–54)</label>
+          <input type="number" id="rsaMessage" value="7" min="0" max="54">
+
+          <button class="btn" onclick="runRSA()">Run Demonstration ↗</button>
+
+          <div class="demo-result" id="rsaResult">
+            Your encryption and decryption results will appear here.
+          </div>
         </div>
-
-    </nav>
-
-
-
-    <!-- HERO SECTION -->
-
-    <main class="flex-grow">
-
-        <section class="container mx-auto px-4 py-16 md:py-24">
-
-            <div class="hero-box max-w-5xl mx-auto p-8 md:p-16 text-center animate-fadeInScale glow-effect">
-
-
-                <div class="mb-7">
-
-                    <span class="tech-tag">
-                        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
-                        Welcome to my portfolio
-                    </span>
-
-                </div>
-
-
-                <div class="floating mb-7">
-
-                    <div class="w-24 h-24 mx-auto rounded-2xl bg-teal-500/10 border border-teal-400/30 flex items-center justify-center">
-
-                        <i class="fas fa-code text-5xl text-teal-400"></i>
-
-                    </div>
-
-                </div>
-
-
-                <p class="text-teal-300 font-semibold tracking-widest uppercase text-sm mb-4 animate-slideInUp">
-
-                    Mathematics Student | Technology Enthusiast
-
-                </p>
-
-
-                <h1 class="hero-title text-6xl font-extrabold text-white mb-5 leading-tight animate-slideInUp">
-
-                    Hi, I'm
-
-                    <span class="gradient-text">
-
-                        Veisha Baqir
-
-                    </span>
-
-                </h1>
-
-
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-200 mb-6 animate-slideInUp">
-
-                    Exploring the World of
-
-                    <span class="text-teal-400">
-
-                        AI, Data & Technology
-
-                    </span>
-
-                </h2>
-
-
-                <p class="text-lg text-gray-300 max-w-3xl mx-auto leading-8 mb-10 animate-slideInUp">
-
-                    I am a Mathematics student passionate about transforming
-                    analytical thinking into practical digital solutions.
-
-                    From developing websites and AI-powered RAG applications
-                    to exploring Machine Learning and workflow automation,
-                    I enjoy learning, creating and solving real-world problems.
-
-                </p>
-
-
-                <!-- HERO BUTTONS -->
-
-                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-slideInUp">
-
-                    <a href="projects.html" class="primary-btn">
-
-                        <i class="fas fa-folder-open"></i>
-
-                        Explore My Projects
-
-                    </a>
-
-
-                    <a href="contact.html" class="secondary-btn">
-
-                        <i class="fas fa-envelope"></i>
-
-                        Contact Me
-
-                    </a>
-
-                </div>
-
-
-                <!-- SOCIAL LINKS -->
-
-                <div class="flex justify-center gap-4 mt-10">
-
-                    <a href="https://github.com/veishabaqir"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="social-link"
-                       aria-label="GitHub">
-
-                        <i class="fab fa-github"></i>
-
-                    </a>
-
-
-                    <a href="https://linkedin.com/in/veisha-bakir-aa794130a"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="social-link"
-                       aria-label="LinkedIn">
-
-                        <i class="fab fa-linkedin-in"></i>
-
-                    </a>
-
-
-                    <a href="https://medium.com/@veishabakir"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="social-link"
-                       aria-label="Medium">
-
-                        <i class="fab fa-medium"></i>
-
-                    </a>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- TECHNOLOGY INTERESTS -->
-
-        <section class="container mx-auto px-4 pb-16">
-
-            <h2 class="section-heading">
-
-                Areas I Explore
-
-            </h2>
-
-
-            <p class="section-subtitle">
-
-                Combining mathematical thinking with modern technologies
-                to explore new ideas and build useful solutions.
-
-            </p>
-
-
-            <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
-
-                <span class="tech-tag">
-                    <i class="fas fa-square-root-variable text-teal-400"></i>
-                    Mathematics
-                </span>
-
-
-                <span class="tech-tag">
-                    <i class="fas fa-brain text-teal-400"></i>
-                    Machine Learning
-                </span>
-
-
-                <span class="tech-tag">
-                    <i class="fas fa-robot text-teal-400"></i>
-                    Generative AI
-                </span>
-
-
-                <span class="tech-tag">
-                    <i class="fas fa-chart-line text-teal-400"></i>
-                    Data Analysis
-                </span>
-
-
-                <span class="tech-tag">
-                    <i class="fas fa-globe text-teal-400"></i>
-                    Web Development
-                </span>
-
-
-                <span class="tech-tag">
-                    <i class="fas fa-gears text-teal-400"></i>
-                    Workflow Automation
-                </span>
-
-
-                <span class="tech-tag">
-                    <i class="fas fa-comments text-teal-400"></i>
-                    Prompt Engineering
-                </span>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- WHAT I DO SECTION -->
-
-        <section class="container mx-auto px-4 py-16">
-
-            <h2 class="section-heading">
-
-                What I Do
-
-            </h2>
-
-
-            <p class="section-subtitle">
-
-                I enjoy working on different technologies and turning
-                ideas into practical projects.
-
-            </p>
-
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-
-                <!-- WEBSITE DEVELOPMENT -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-
-                        <i class="fas fa-laptop-code"></i>
-
-                    </div>
-
-
-                    <h3 class="text-xl font-bold text-white mb-3">
-
-                        Website Development
-
-                    </h3>
-
-
-                    <p class="text-gray-400 text-sm leading-7">
-
-                        Creating responsive and interactive websites
-                        using HTML, CSS, JavaScript and modern web tools.
-
-                    </p>
-
-                </div>
-
-
-
-                <!-- AI APPLICATIONS -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-
-                        <i class="fas fa-robot"></i>
-
-                    </div>
-
-
-                    <h3 class="text-xl font-bold text-white mb-3">
-
-                        AI Applications
-
-                    </h3>
-
-
-                    <p class="text-gray-400 text-sm leading-7">
-
-                        Exploring Generative AI, Prompt Engineering
-                        and developing Retrieval-Augmented Generation
-                        applications.
-
-                    </p>
-
-                </div>
-
-
-
-                <!-- DATA ANALYSIS -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-
-                        <i class="fas fa-chart-pie"></i>
-
-                    </div>
-
-
-                    <h3 class="text-xl font-bold text-white mb-3">
-
-                        Data Analysis
-
-                    </h3>
-
-
-                    <p class="text-gray-400 text-sm leading-7">
-
-                        Working with Excel, dashboards, Power Query
-                        and Power Pivot to organize and understand data.
-
-                    </p>
-
-                </div>
-
-
-
-                <!-- AUTOMATION -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-
-                        <i class="fas fa-diagram-project"></i>
-
-                    </div>
-
-
-                    <h3 class="text-xl font-bold text-white mb-3">
-
-                        Workflow Automation
-
-                    </h3>
-
-
-                    <p class="text-gray-400 text-sm leading-7">
-
-                        Creating automated workflows using n8n
-                        to connect applications and simplify processes.
-
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- MATHEMATICS BACKGROUND SECTION -->
-
-        <section class="container mx-auto px-4 py-12">
-
-            <div class="about-strip max-w-5xl mx-auto">
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-
-
-                    <div class="md:col-span-2">
-
-                        <p class="text-teal-400 uppercase tracking-widest font-bold text-xs mb-3">
-
-                            My Academic Background
-
-                        </p>
-
-
-                        <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-4">
-
-                            Mathematics Meets Technology
-
-                        </h2>
-
-
-                        <p class="text-gray-300 leading-8">
-
-                            Studying Mathematics has helped me develop
-                            analytical thinking, logical reasoning and
-                            problem-solving skills.
-
-                            I enjoy connecting these concepts with
-                            Artificial Intelligence, Machine Learning
-                            and data-driven applications.
-
-                        </p>
-
-                    </div>
-
-
-                    <div class="text-center">
-
-                        <div class="text-6xl text-teal-400 mb-4">
-
-                            <i class="fas fa-square-root-variable"></i>
-
-                        </div>
-
-
-                        <p class="text-teal-300 font-bold text-lg">
-
-                            Think. Analyze. Create.
-
-                        </p>
-
-
-                        <p class="text-gray-400 text-sm mt-2">
-
-                            Learning through mathematics and technology.
-
-                        </p>
-
-                    </div>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- EXPLORE MY PORTFOLIO -->
-
-        <section class="container mx-auto px-4 py-16">
-
-            <h2 class="section-heading">
-
-                Explore My Portfolio
-
-            </h2>
-
-
-            <p class="section-subtitle">
-
-                Discover my skills, projects and the work
-                I have been developing.
-
-            </p>
-
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-
-                <a href="about.html" class="feature-card block">
-
-                    <div class="feature-icon">
-
-                        <i class="fas fa-user"></i>
-
-                    </div>
-
-
-                    <h3 class="text-xl font-bold text-white mb-2">
-
-                        About Me
-
-                    </h3>
-
-
-                    <p class="text-gray-400 text-sm leading-7">
-
-                        Learn more about my educational background,
-                        interests and goals.
-
-                    </p>
-
-
-                    <p class="text-teal-400 font-semibold mt-5">
-
-                        Discover More →
-
-                    </p>
-
-                </a>
-
-
-
-                <a href="skills.html" class="feature-card block">
-
-                    <div class="feature-icon">
-
-                        <i class="fas fa-code"></i>
-
-                    </div>
-
-
-                    <h3 class="text-xl font-bold text-white mb-2">
-
-                        My Skills
-
-                    </h3>
-
-
-                    <p class="text-gray-400 text-sm leading-7">
-
-                        Explore my programming, AI, data analysis
-                        and development skills.
-
-                    </p>
-
-
-                    <p class="text-teal-400 font-semibold mt-5">
-
-                        View Skills →
-
-                    </p>
-
-                </a>
-
-
-
-                <a href="projects.html" class="feature-card block">
-
-                    <div class="feature-icon">
-
-                        <i class="fas fa-folder-open"></i>
-
-                    </div>
-
-
-                    <h3 class="text-xl font-bold text-white mb-2">
-
-                        My Projects
-
-                    </h3>
-
-
-                    <p class="text-gray-400 text-sm leading-7">
-
-                        Explore websites, applications and
-                        practical technology projects.
-
-                    </p>
-
-
-                    <p class="text-teal-400 font-semibold mt-5">
-
-                        Explore Projects →
-
-                    </p>
-
-                </a>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- CONTACT SECTION -->
-
-        <section class="container mx-auto px-4 py-16">
-
-            <div class="hero-box max-w-4xl mx-auto text-center p-8 md:p-12">
-
-
-                <div class="feature-icon mx-auto">
-
-                    <i class="fas fa-paper-plane"></i>
-
-                </div>
-
-
-                <h2 class="text-3xl font-extrabold text-white mb-4">
-
-                    Let's Connect!
-
-                </h2>
-
-
-                <p class="text-gray-300 max-w-2xl mx-auto leading-8 mb-8">
-
-                    I am always interested in learning about new
-                    technologies, exploring ideas and connecting
-                    with people who share an interest in technology
-                    and innovation.
-
-                </p>
-
-
-                <a href="contact.html" class="primary-btn">
-
-                    <i class="fas fa-envelope"></i>
-
-                    Get In Touch
-
-                </a>
-
-
-            </div>
-
-        </section>
-
-
-    </main>
-
-
-
-    <!-- FOOTER -->
-
-    <footer class="bg-gray-800 text-white p-6 text-center text-sm">
-
-        <div class="container mx-auto">
-
-
-            <p>
-
-                &copy; 2026 Veisha Baqir. All rights reserved.
-
-            </p>
-
-
-            <div class="mt-4 flex justify-center gap-6">
-
-
-                <a href="https://github.com/veishabaqir"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="hover:text-teal-300 transition duration-300">
-
-                    GitHub
-
-                </a>
-
-
-                <a href="https://linkedin.com/in/veisha-bakir-aa794130a"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="hover:text-teal-300 transition duration-300">
-
-                    LinkedIn
-
-                </a>
-
-
-                <a href="https://medium.com/@veishabakir"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="hover:text-teal-300 transition duration-300">
-
-                    Medium
-
-                </a>
-
-
-            </div>
-
-
-            <p class="text-gray-500 mt-4 text-xs">
-
-                Designed with creativity, curiosity and passion for technology.
-
-            </p>
-
-
+      </div>
+
+      <!-- DECISION TREE -->
+      <div class="card artifact-card reveal">
+        <div class="card-icon">🌳</div>
+        <h3>Expiry Waste Risk Prediction</h3>
+        <p>Explore a simplified Decision Tree example for identifying product expiry waste risk.</p>
+
+        <div class="demo">
+          <strong>Decision Tree Simulator</strong>
+
+          <label>Days remaining before expiry</label>
+          <input type="number" id="daysLeft" value="5" min="0">
+
+          <label>Stock quantity</label>
+          <select id="stock">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+
+          <button class="btn" onclick="predictRisk()">Predict Risk ↗</button>
+
+          <div class="demo-result" id="riskResult">
+            Your prediction will appear here.
+          </div>
+
+          <p style="font-size:10px;margin-top:10px">
+            Educational rule-based demonstration, not a trained ML model.
+          </p>
         </div>
+      </div>
 
-    </footer>
+      <!-- MATH TOOL -->
+      <div class="card artifact-card reveal">
+        <div class="card-icon">∑</div>
+        <h3>Mathematics Calculator</h3>
+        <p>Explore a simple mathematical computation tool with instant results.</p>
 
+        <div class="demo">
+          <strong>Square Calculator</strong>
+
+          <label>Enter any number</label>
+          <input type="number" id="mathNumber" value="5">
+
+          <button class="btn" onclick="calculateSquare()">Calculate Square ↗</button>
+
+          <div class="demo-result" id="mathResult">
+            Your mathematical result will appear here.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <small>06 / GET IN TOUCH</small>
+      <h2>Let's Connect.</h2>
+      <p>Interested in technology, innovation, learning and sharing ideas? Let's connect.</p>
+    </div>
+
+    <div class="card contact-box reveal">
+      <div class="card-icon">✦</div>
+      <h3>Find Me Online</h3>
+
+      <div class="socials">
+        <a href="https://github.com/veishabaqir" target="_blank" rel="noopener">GitHub ↗</a>
+
+        <a href="https://linkedin.com/in/veisha-bakir-aa794130a" target="_blank" rel="noopener">LinkedIn ↗</a>
+
+        <a href="https://medium.com/@veishabakir" target="_blank" rel="noopener">Medium ↗</a>
+      </div>
+
+      <a href="https://linkedin.com/in/veisha-bakir-aa794130a"
+         target="_blank" rel="noopener" class="btn">
+        Connect With Me
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 <span>Veisha Baqir</span>. All Rights Reserved.</p>
+    <p>Designed with creativity, curiosity and passion for technology.</p>
+  </div>
+</footer>
+
+<script>
+
+// ===================================
+// MOBILE NAVIGATION
+// ===================================
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// ===================================
+// TYPING ANIMATION
+// ===================================
+
+const words = [
+  "Artificial Intelligence",
+  "Machine Learning",
+  "Data Analysis",
+  "Web Development",
+  "Mathematics & Technology"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+  const current = words[wordIndex];
+  document.getElementById("typing").textContent =
+    current.substring(0, charIndex);
+
+  if (!deleting) {
+    charIndex++;
+
+    if (charIndex > current.length) {
+      deleting = true;
+      setTimeout(typeEffect, 1300);
+      return;
+    }
+  } else {
+    charIndex--;
+
+    if (charIndex < 0) {
+      charIndex = 0;
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+    }
+  }
+
+  setTimeout(typeEffect, deleting ? 45 : 85);
+}
+
+typeEffect();
+
+// ===================================
+// SCROLL REVEAL ANIMATIONS
+// ===================================
+
+const revealObserver = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      revealObserver.unobserve(entry.target);
+    }
+
+  });
+
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal, .section-heading").forEach(el => {
+  revealObserver.observe(el);
+});
+
+// ===================================
+// MOUSE GLOW
+// ===================================
+
+const mouseGlow = document.getElementById("mouseGlow");
+
+document.addEventListener("mousemove", event => {
+
+  mouseGlow.style.left = event.clientX + "px";
+  mouseGlow.style.top = event.clientY + "px";
+
+});
+
+// ===================================
+// SCROLL PROGRESS
+// ===================================
+
+window.addEventListener("scroll", () => {
+
+  const total =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = total > 0
+    ? (window.scrollY / total) * 100
+    : 0;
+
+  document.getElementById("scrollProgress").style.width =
+    progress + "%";
+
+});
+
+// ===================================
+// BACK TO TOP
+// ===================================
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+
+  backTop.classList.toggle("visible", window.scrollY > 400);
+
+});
+
+backTop.addEventListener("click", () => {
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+});
+
+// ===================================
+// ACTIVE NAVIGATION
+// ===================================
+
+const pageSections = document.querySelectorAll(
+  "header[id], section[id]"
+);
+
+const navItems = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+  let current = "home";
+
+  pageSections.forEach(section => {
+
+    if (window.scrollY >= section.offsetTop - 160) {
+      current = section.id;
+    }
+
+  });
+
+  navItems.forEach(link => {
+
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === "#" + current
+    );
+
+  });
+
+});
+
+// ===================================
+// 3D CARD TILT
+// ===================================
+
+document.querySelectorAll(".card").forEach(card => {
+
+  card.addEventListener("mousemove", event => {
+
+    if (window.innerWidth <= 768) return;
+
+    const rect = card.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    const rotateX = ((y / rect.height) - .5) * -7;
+    const rotateY = ((x / rect.width) - .5) * 7;
+
+    card.style.transform =
+      `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "";
+  });
+
+});
+
+// ===================================
+// RSA DEMONSTRATION
+// ===================================
+
+function modPow(base, exponent, modulus) {
+
+  let result = 1;
+  base %= modulus;
+
+  while (exponent > 0) {
+
+    if (exponent % 2 === 1) {
+      result = (result * base) % modulus;
+    }
+
+    exponent = Math.floor(exponent / 2);
+    base = (base * base) % modulus;
+
+  }
+
+  return result;
+}
+
+function runRSA() {
+
+  const message =
+    Number(document.getElementById("rsaMessage").value);
+
+  const output = document.getElementById("rsaResult");
+
+  if (
+    !Number.isInteger(message) ||
+    message < 0 ||
+    message >= 55
+  ) {
+
+    output.textContent =
+      "Please enter a whole number between 0 and 54.";
+
+    return;
+  }
+
+  // Small textbook RSA demonstration.
+  // p = 5, q = 11, n = 55
+  // Public exponent e = 3
+  // Private exponent d = 27
+
+  const encrypted = modPow(message, 3, 55);
+  const decrypted = modPow(encrypted, 27, 55);
+
+  output.innerHTML = `
+    <strong>RSA Demonstration Results</strong><br>
+    Public key: (3, 55)<br>
+    Private key: (27, 55)<br>
+    Original message: ${message}<br>
+    Encrypted number: ${encrypted}<br>
+    Decrypted number: ${decrypted}<br>
+    <br>
+    <strong>Verification:</strong>
+    ${decrypted === message ? "Successful ✓" : "Failed"}
+    <br><br>
+    <small>Educational example only. This small-key implementation is not secure for real-world encryption.</small>
+  `;
+
+}
+
+// ===================================
+// DECISION TREE DEMONSTRATION
+// ===================================
+
+function predictRisk() {
+
+  const days = Number(
+    document.getElementById("daysLeft").value
+  );
+
+  const stock =
+    document.getElementById("stock").value;
+
+  const output =
+    document.getElementById("riskResult");
+
+  if (!Number.isInteger(days) || days < 0) {
+
+    output.textContent =
+      "Enter a valid non-negative number of days.";
+
+    return;
+  }
+
+  let risk;
+  let reason;
+
+  if (days <= 3 && stock === "high") {
+
+    risk = "HIGH RISK";
+    reason = "Very little shelf life remains and stock is high.";
+
+  } else if (days <= 7 || (days <= 14 && stock === "high")) {
+
+    risk = "MEDIUM RISK";
+    reason = "Shelf life or stock level needs attention.";
+
+  } else {
+
+    risk = "LOW RISK";
+    reason = "The selected conditions indicate lower risk.";
+
+  }
+
+  output.innerHTML = `
+    <strong>Prediction: ${risk}</strong><br>
+    Days remaining: ${days}<br>
+    Stock quantity: ${stock.toUpperCase()}<br>
+    Explanation: ${reason}
+  `;
+
+}
+
+// ===================================
+// MATHEMATICS TOOL
+// ===================================
+
+function calculateSquare() {
+
+  const value = Number(
+    document.getElementById("mathNumber").value
+  );
+
+  const output =
+    document.getElementById("mathResult");
+
+  if (!Number.isFinite(value)) {
+
+    output.textContent = "Please enter a valid number.";
+    return;
+
+  }
+
+  output.innerHTML = `
+    Number: ${value}<br>
+    Square: ${value} × ${value}<br>
+    <strong>Result: ${value * value}</strong>
+  `;
+
+}
+
+// ===================================
+// CONSOLE MESSAGE
+// ===================================
+
+console.log(
+  "%c VEISHA BAQIR | PORTFOLIO ",
+  "background:#45dbc5;color:#0b1215;font-size:18px;font-weight:bold;padding:12px;"
+);
+
+</script>
 
 </body>
 </html>
